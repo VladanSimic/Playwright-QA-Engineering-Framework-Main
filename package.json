@@ -109,7 +109,7 @@
     "@lhci/cli": "^0.15.1",
     "@pact-foundation/pact": "^13.2.0",
     "@stryker-mutator/core": "^8.7.1",
-    "@stryker-mutator/typescript-checker": "^8.7.1",
+    "@stryker-mutator/typescript-checker": "^9.6.1",
     "http-server": "^14.1.1",
     "@cyclonedx/cyclonedx-npm": "^2.0.0"
   },

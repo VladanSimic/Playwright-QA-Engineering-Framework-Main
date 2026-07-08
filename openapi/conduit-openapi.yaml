@@ -1,0 +1,204 @@
+openapi: 3.0.3
+info:
+  title: RealWorld Conduit API - Portfolio Contract Subset
+  version: 3.0.0
+  description: OpenAPI contract subset used by the Playwright enterprise QA framework.
+servers:
+  - url: https://api.realworld.show/api
+  - url: http://localhost:3001/api
+paths:
+  /users:
+    post:
+      summary: Register a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegistrationRequest'
+      responses:
+        '201': { description: User created }
+        '422': { description: Validation error }
+  /users/login:
+    post:
+      summary: Login a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200': { description: User authenticated }
+        '403': { description: Invalid credentials }
+  /user:
+    get:
+      summary: Get current user
+      security: [{ TokenAuth: [] }]
+      responses:
+        '200': { description: Current user }
+        '401': { description: Missing or invalid token }
+    put:
+      summary: Update current user
+      security: [{ TokenAuth: [] }]
+      responses:
+        '200': { description: Current user updated }
+        '401': { description: Missing or invalid token }
+  /profiles/{username}:
+    get:
+      summary: Get public user profile
+      parameters:
+        - in: path
+          name: username
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Profile }
+        '404': { description: Not found }
+  /articles:
+    get:
+      summary: List articles
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 0, maximum: 100 }
+        - in: query
+          name: offset
+          schema: { type: integer, minimum: 0 }
+        - in: query
+          name: author
+          schema: { type: string }
+        - in: query
+          name: tag
+          schema: { type: string }
+        - in: query
+          name: favorited
+          schema: { type: string }
+      responses:
+        '200': { description: Article list }
+    post:
+      summary: Create article
+      security: [{ TokenAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArticleRequest'
+      responses:
+        '201': { description: Article created }
+        '401': { description: Missing or invalid token }
+        '422': { description: Validation error }
+  /articles/{slug}:
+    get:
+      summary: Get article by slug
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Article }
+        '404': { description: Not found }
+    put:
+      summary: Update article
+      security: [{ TokenAuth: [] }]
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Article updated }
+        '403': { description: Forbidden }
+        '404': { description: Not found }
+    delete:
+      summary: Delete article
+      security: [{ TokenAuth: [] }]
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses:
+        '204': { description: Deleted }
+        '403': { description: Forbidden }
+        '404': { description: Not found }
+  /articles/{slug}/favorite:
+    post:
+      summary: Favorite article
+      security: [{ TokenAuth: [] }]
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Article favorited }
+        '401': { description: Missing or invalid token }
+    delete:
+      summary: Unfavorite article
+      security: [{ TokenAuth: [] }]
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Article unfavorited }
+        '401': { description: Missing or invalid token }
+  /articles/{slug}/comments:
+    get:
+      summary: Get comments
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: Comments }
+        '404': { description: Not found }
+    post:
+      summary: Create comment
+      security: [{ TokenAuth: [] }]
+      parameters: [{ in: path, name: slug, required: true, schema: { type: string } }]
+      responses:
+        '201': { description: Comment created }
+        '401': { description: Missing or invalid token }
+  /articles/{slug}/comments/{id}:
+    delete:
+      summary: Delete comment
+      security: [{ TokenAuth: [] }]
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema: { type: string }
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '204': { description: Deleted }
+        '403': { description: Forbidden }
+        '404': { description: Not found }
+  /tags:
+    get:
+      summary: Get tags
+      responses:
+        '200': { description: Tags }
+components:
+  securitySchemes:
+    TokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+  schemas:
+    UserRegistrationRequest:
+      type: object
+      properties:
+        user:
+          type: object
+          required: [username, email, password]
+          properties:
+            username: { type: string }
+            email: { type: string, format: email }
+            password: { type: string, minLength: 8 }
+    LoginRequest:
+      type: object
+      properties:
+        user:
+          type: object
+          required: [email, password]
+          properties:
+            email: { type: string, format: email }
+            password: { type: string }
+    ArticleRequest:
+      type: object
+      properties:
+        article:
+          type: object
+          required: [title, description, body]
+          properties:
+            title: { type: string }
+            description: { type: string }
+            body: { type: string }
+            tagList:
+              type: array
+              items: { type: string }

@@ -1,0 +1,37 @@
+name: Performance Smoke
+
+on:
+  workflow_dispatch:
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: docker compose up -d --build
+      - run: |
+          for i in {1..30}; do
+            curl -fsS http://localhost:3001/health && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - run: dotenv -e .env.local -- npm run test:performance
+      - run: dotenv -e .env.local -- npm run test:frontend-performance
+      - uses: grafana/setup-k6-action@v1
+      - run: API_BASE_URL=http://localhost:3001/api k6 run load-tests/articles-load.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-report
+          path: playwright-report
+          retention-days: 14
+      - run: docker compose down -v
+        if: always()

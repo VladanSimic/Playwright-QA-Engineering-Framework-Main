@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "npm run test:api -- --grep @mutation-candidate"
+  },
+  "checkers": ["typescript"],
+  "tsconfigFile": "tsconfig.json",
+  "mutate": [
+    "support/assertions/**/*.ts",
+    "support/schemas/**/*.ts",
+    "support/security/**/*.ts",
+    "support/factories/**/*.ts"
+  ],
+  "reporters": ["html", "clear-text", "progress"],
+  "coverageAnalysis": "off",
+  "thresholds": {
+    "high": 80,
+    "low": 60,
+    "break": 50
+  }
+}

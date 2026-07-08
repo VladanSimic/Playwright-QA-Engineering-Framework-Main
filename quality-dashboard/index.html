@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Conduit QA Quality Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 40px; color: #172033; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { border: 1px solid #d8dee9; border-radius: 12px; padding: 18px; background: #f8fafc; }
+    .value { font-size: 42px; font-weight: 700; }
+    table { margin-top: 24px; border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Conduit QA Quality Dashboard</h1>
+  <p>Generated from repository structure. Use this as a lightweight portfolio dashboard and extend it with CI trend data.</p>
+  <section class="cards">
+    <div class="card"><div class="value">41</div><div>Automated test files</div></div>
+    <div class="card"><div class="value">17</div><div>Test areas</div></div>
+    <div class="card"><div class="value">36</div><div>QA documents</div></div>
+  </section>
+  <h2>Coverage by test area</h2>
+  <table><thead><tr><th>Area</th><th>Spec files</th></tr></thead><tbody><tr><td>accessibility</td><td>3</td></tr>
+<tr><td>api</td><td>5</td></tr>
+<tr><td>boundary</td><td>1</td></tr>
+<tr><td>components</td><td>3</td></tr>
+<tr><td>contract</td><td>1</td></tr>
+<tr><td>db</td><td>2</td></tr>
+<tr><td>email</td><td>1</td></tr>
+<tr><td>i18n</td><td>1</td></tr>
+<tr><td>integration</td><td>3</td></tr>
+<tr><td>mocks</td><td>2</td></tr>
+<tr><td>pact</td><td>2</td></tr>
+<tr><td>performance</td><td>3</td></tr>
+<tr><td>resilience</td><td>2</td></tr>
+<tr><td>responsive</td><td>1</td></tr>
+<tr><td>security</td><td>5</td></tr>
+<tr><td>ui</td><td>4</td></tr>
+<tr><td>visual</td><td>2</td></tr></tbody></table>
+</body>
+</html>

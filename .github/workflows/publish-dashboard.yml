@@ -1,0 +1,65 @@
+name: Publish QA Dashboard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+environment:
+  name: github-pages
+  url: ${{ steps.deployment.outputs.page_url }}
+
+jobs:
+  build-pages-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run quality:dashboard
+      - name: Assemble Pages content
+        run: |
+          mkdir -p public
+          cp -R quality-dashboard/* public/
+          mkdir -p public/portfolio
+          cp -R portfolio-site/* public/portfolio/
+          mkdir -p public/docs
+          cp -R docs/assets public/docs/assets
+          cat > public/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1" />
+              <title>QA Portfolio Dashboard</title>
+              <style>
+                body { font-family: system-ui, sans-serif; margin: 3rem; line-height: 1.6; }
+                a { display: block; margin: 0.5rem 0; font-size: 1.1rem; }
+              </style>
+            </head>
+            <body>
+              <h1>QA Portfolio Dashboard</h1>
+              <p>Published quality evidence for the Playwright RealWorld Conduit QA Framework.</p>
+              <a href="./index.html">Quality Dashboard</a>
+              <a href="./portfolio/index.html">Portfolio Landing Page</a>
+              <a href="./docs/assets/quality-dashboard.svg">Dashboard Preview Asset</a>
+            </body>
+          </html>
+          HTML
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build-pages-artifact
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

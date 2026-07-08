@@ -1,0 +1,10 @@
+{
+  "title": "Conduit QA Observability",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    { "type": "stat", "title": "API Requests", "targets": [{ "expr": "conduit_requests_total" }], "gridPos": { "x": 0, "y": 0, "w": 8, "h": 4 } },
+    { "type": "stat", "title": "API Errors", "targets": [{ "expr": "conduit_errors_total" }], "gridPos": { "x": 8, "y": 0, "w": 8, "h": 4 } },
+    { "type": "stat", "title": "Registered Users", "targets": [{ "expr": "conduit_users_total" }], "gridPos": { "x": 16, "y": 0, "w": 8, "h": 4 } }
+  ]
+}
